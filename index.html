@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Broker — Estilo Itaú</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    :root {
+      --itau-blue: #005BAA;
+      --itau-orange: #FF6200;
+      --itau-orange-dark: #D45500;
+      --bg: #F6F9FC;
+      --card-bg: #FFFFFF;
+      --text-primary: #111111;
+      --text-muted: #6B7280;
+      --shadow: 0 4px 12px rgba(0, 91, 170, 0.12);
+      --radius: 10px;
+      --font-family: 'Inter', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    header {
+      background: var(--itau-blue);
+      color: white;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    header .logo .icon {
+      font-size: 28px;
+      background: white;
+      border-radius: 6px;
+      padding: 4px 6px;
+      color: var(--itau-blue);
+      font-weight: 700;
+      font-family: monospace;
+    }
+
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: opacity 0.3s ease;
+    }
+
+    header nav a:hover {
+      opacity: 0.8;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      padding: 24px 32px;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .balance {
+      background: #FFF6EB;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid #FFD9B3;
+    }
+
+    .balance .small {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .balance .big {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--itau-orange);
+      margin-top: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav a {
+      display: block;
+      padding: 12px 0;
+      color: var(--itau-blue);
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: color 0.3s, border-left-color 0.3s;
+    }
+
+    .nav a:hover, .nav a.active {
+      color: var(--itau-orange);
+      border-left-color: var(--itau-orange);
+      background: #FFF6EB;
+      padding-left: 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h2 {
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--itau-blue);
+      border-bottom: 2px solid var(--itau-orange);
+      padding-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .portfolio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .portfolio-table thead {
+      background: #F9FAFB;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .portfolio-table th, .portfolio-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #E5E7EB;
+      text-align: left;
+    }
+
+    .portfolio-table tbody tr:hover {
+      background: #FFF6EB;
+      cursor: pointer;
+    }
+
+    .happy-images img {
+      width: 100%;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      height: 180px;
+      transition: transform 0.3s ease;
+    }
+
+    .happy-images img:hover {
+      transform: scale(1.05);
+    }
+
+    @media(max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="icon">T</div> Home Broker Triunfo </div>
+    <nav>
+      <a href="#" class="active">Início</a>
+      <a href="#">Mercado</a>
+      <a href="#">Carteira</a>
+      <a href="#">Ordens</a>
+      <a href="#">Configurações</a>
+    </nav>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="balance">
+        <div class="small">Saldo disponível</div>
+        <div class="big">R$ 42.378,52</div>
+      </div>
+      <nav class="nav">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Cotações</a>
+        <a href="#">Ordens</a>
+        <a href="#">Carteira</a>
+        <a href="#">Relatórios</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="grid">
+        <section>
+          <div class="card">
+            <h2>Carteira</h2>
+            <table class="portfolio-table">
+              <thead>
+                <tr>
+                  <th>Ativo</th>
+                  <th>Quantidade</th>
+                  <th>Preço Médio</th>
+                  <th>Saldo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>PETR4</td><td>120</td><td>R$ 28,34</td><td>R$ 3.400,80</td></tr>
+                <tr><td>VALE3</td><td>30</td><td>R$ 78,12</td><td>R$ 2.343,60</td></tr>
+                <tr><td>ITUB4</td><td>50</td><td>R$ 24,50</td><td>R$ 1.225,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <aside>
+          <div class="card happy-images">
+            <h2>Investidores Felizes</h2>
+            <img src="https://images.pexels.com/photos/3943722/pexels-photo-3943722.jpeg" alt="Família sorrindo com dinheiro nas mãos" />
+            <img src="https://images.pexels.com/photos/3184352/pexels-photo-3184352.jpeg" alt="Grupo de pessoas felizes comemorando ganhos financeiros" />
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

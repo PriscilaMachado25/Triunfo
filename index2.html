@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Broker — Estilo Itaú</title>
+  <style>
+    /* Seu CSS original + estilos novos para login/cadastro */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    :root {
+      --itau-blue: #005BAA;
+      --itau-orange: #FF6200;
+      --itau-orange-dark: #D45500;
+      --bg: #F6F9FC;
+      --card-bg: #FFFFFF;
+      --text-primary: #111111;
+      --text-muted: #6B7280;
+      --shadow: 0 4px 12px rgba(0, 91, 170, 0.12);
+      --radius: 10px;
+      --font-family: 'Inter', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 360px;
+    }
+
+    h2 {
+      color: var(--itau-blue);
+      margin-bottom: 24px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 2px solid var(--itau-orange);
+      padding-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid #ccc;
+      font-size: 16px;
+      outline-color: var(--itau-blue);
+      font-family: var(--font-family);
+    }
+
+    button {
+      background-color: var(--itau-orange);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: var(--itau-orange-dark);
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--itau-blue);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 13px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div id="login-form">
+      <h2>Login</h2>
+      <form id="formLogin">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required placeholder="Digite seu email" />
+        
+        <label for="login-password">Senha</label>
+        <input type="password" id="login-password" required placeholder="Digite sua senha" />
+        
+        <button type="submit">Entrar</button>
+      </form>
+      <div class="toggle-link" onclick="toggleForms()">Não tem conta? Cadastre-se</div>
+      <div class="error-message" id="login-error"></div>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="signup-form" style="display:none;">
+      <h2>Cadastro</h2>
+      <form id="formSignup">
+        <label for="signup-name">Nome Completo</label>
+        <input type="text" id="signup-name" required placeholder="Seu nome completo" />
+        
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" required placeholder="Seu melhor email" />
+        
+        <label for="signup-password">Senha</label>
+        <input type="password" id="signup-password" required placeholder="Crie uma senha" />
+        
+        <label for="signup-password-confirm">Confirmar Senha</label>
+        <input type="password" id="signup-password-confirm" required placeholder="Confirme sua senha" />
+        
+        <button type="submit">Cadastrar</button>
+      </form>
+      <div class="toggle-link" onclick="toggleForms()">Já tem conta? Faça login</div>
+      <div class="error-message" id="signup-error"></div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleForms() {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      loginForm.style.display = loginForm.style.display === 'none' ? 'block' : 'none';
+      signupForm.style.display = signupForm.style.display === 'none' ? 'block' : 'none';
+
+      // limpa erros
+      document.getElementById('login-error').textContent = '';
+      document.getElementById('signup-error').textContent = '';
+    }
+
+    // Simulação de backend para cadastro e login (apenas front para demo)
+    const fakeUserDB = [];
+
+    document.getElementById('formSignup').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const passwordConfirm = document.getElementById('signup-password-confirm').value;
+
+      const errorEl = document.getElementById('signup-error');
+
+      if (password !== passwordConfirm) {
+        errorEl.textContent = 'As senhas não coincidem.';
+        return;
+      }
+
+      if (fakeUserDB.find(u => u.email === email)) {
+        errorEl.textContent = 'Este email já está cadastrado.';
+        return;
+      }
+
+      fakeUserDB.push({name, email, password});
+      alert('Cadastro realizado com sucesso! Agora faça login.');
+      toggleForms();
+      this.reset();
+    });
+
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      const user = fakeUserDB.find(u => u.email === email && u.password === password);
+      if (!user) {
+        errorEl.textContent = 'Email ou senha inválidos.';
+        return;
+      }
+
+      alert(`Bem-vindo, ${user.name}! Login realizado com sucesso.`);
+      // Aqui você pode redirecionar para dashboard ou página principal
+      this.reset();
+    });
+  </script>
+</body>
+</html>
